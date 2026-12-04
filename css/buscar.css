@@ -37,6 +37,8 @@ body{
     margin-top: 516px;
     display: flex;
     gap: 265px;
+    display: flex;
+    justify-content: center;
 }
 a{
      text-decoration: none;
@@ -48,12 +50,12 @@ a{
     border-radius: 100px;
     transition: 0.3s;
     font-weight: bold;
+
 }
 
 .nav-link:hover {
  color: #ffffff;
     background-color: #2F4845;
-    border: 2px solid #A8C5BD;
     border-radius: 12px;
     box-shadow: 0 0 8px #2F4845;
 }
@@ -84,9 +86,174 @@ a{
     font-size: 14px;
     cursor: pointer;
     margin-left: 10px;
+
 }
 .pesquisa-container i {
     position: absolute;
     left: 18px;
     color: #526b68;
+}
+.pesquisa-button:hover{
+    background-color: #526b68;
+     scale: 1.1;
+}
+/* Estilos para os botões de categoria */
+.ativo {
+    background-color: #315c50;
+    color: white;
+}
+.categorias{
+    display: flex;
+    gap: 15px;
+    margin-top: 20px;
+    margin-left: 20px;
+    border-radius: 50px;
+    display: flex;
+    justify-content: center;
+    flex-wrap: nowrap;          /* não quebra pra próxima linha */
+    overflow-x: auto;           /* rola pro lado quando passar da tela */
+    justify-content: flex-start;
+    padding: 4px 4px 10px;
+   -webkit-overflow-scrolling: touch;
+   scrollbar-width: none;  
+}
+.categorias button:hover{
+    padding: 8px 16px;
+    color: #fcfafa;
+    border: none;
+    border-radius: 50px;
+    font-family: 'Montserrat', sans-serif;
+    font-size: 14px;
+    cursor: pointer;
+    background-color: #2F4845;
+}
+.categorias button{
+    padding: 8px 16px;
+    color: #faf9f9;
+    border: none;
+    border-radius: 50px;
+    font-family: 'Montserrat', sans-serif;
+    font-size: 14px;
+    cursor: pointer;
+    background-color: #717171;
+    flex-shrink: 0;             /* impede os botões de espremer */
+    white-space: nowrap;
+}
+.categorias::-webkit-scrollbar {
+  display: none;              /* esconde a barra no Chrome/Safari */
+}
+/*preços*/
+.filtro-preco {
+  position: relative;
+  display: inline-block;
+}
+
+.filtro-preco summary {
+  list-style: none;
+  cursor: pointer;
+  padding: 8px 16px;
+  border-radius: 20px;
+  background: #fff;
+  border: 1px solid #ece8e1;
+  font-size: 14px;
+}
+
+.filtro-preco summary::-webkit-details-marker {
+  display: none;
+}
+
+.filtro-preco[data-ativo="true"] summary {
+  background: #29453e;
+  color: #fff;
+}
+
+.menu-preco {
+  position: absolute;
+  top: 110%;
+  left: 40px;
+  z-index: 10;
+  min-width: 190px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 14px;
+  background: #fff;
+  border-radius: 12px;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.15);
+}
+.menu-preco label {
+  cursor: pointer;
+  font-size: 14px;
+}
+
+.filtro-cor {
+  position: relative;
+  display: inline-block;
+}
+
+.filtro-cor summary {
+  list-style: none;
+  cursor: pointer;
+  padding: 8px 16px;
+  border-radius: 20px;
+  background: #fff;
+  border: 1px solid #ece8e1;
+  font-size: 14px;
+}
+
+.filtro-cor summary::-webkit-details-marker {
+  display: none;
+}
+
+.filtro-cor[data-ativo="true"] summary {
+  background: #29453e;
+  color: #fff;
+}
+
+.menu-cor {
+  position: absolute;
+  top: 110%;
+  left: 0;
+  z-index: 10;
+  width: 240px;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 12px;
+  padding: 14px;
+  background: #fff;
+  border-radius: 12px;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.15);
+}
+
+.menu-cor label {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  cursor: pointer;
+}
+
+.menu-cor input {
+  display: none;
+}
+
+.bolinha {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  border: 1px solid #ccc;
+}
+
+.menu-cor input:checked + .bolinha {
+  border: 3px solid #29453e;
+}
+
+.menu-cor small {
+  font-size: 11px;
+}
+#texto-cor:hover{
+background-color: #e5f8ee;
+}
+#texto-preco:hover{
+background-color: #e5f8ee;
 }

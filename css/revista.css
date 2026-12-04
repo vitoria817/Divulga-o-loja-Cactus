@@ -29,6 +29,8 @@ padding: 17px;
     margin-top: 516px;
     display: flex;
     gap: 265px;
+    display: flex;
+    justify-content: center;
 }
 a{
      text-decoration: none;
@@ -40,12 +42,12 @@ a{
     border-radius: 100px;
     transition: 0.3s;
     font-weight: bold;
+    
 }
 
 .nav-link:hover {
  color: #ffffff;
     background-color: #2F4845;
-    border: 2px solid #A8C5BD;
     border-radius: 12px;
     box-shadow: 0 0 8px #2F4845;
 }

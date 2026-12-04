@@ -24,6 +24,84 @@
         <i class="fa-solid fa-magnifying-glass"></i>
         <button class="pesquisa-button">Buscar</button>
     </div>
+    <div class="categorias">
+        <button class="ativo" data-categoria="todos">Todos</button>
+    <button data-categoria="tenis">Tênis</button>
+    <button data-categoria="sandalia">Sandália</button>
+    <button data-categoria="salto">Salto</button>
+    <button data-categoria="Chinelo">Chinelo</button>
+    <button data-categoria="Rasteirinha">Rasteirinha</button>
+    <button data-categoria="Infantil">Infantil</button>
+    <button data-categoria="Mocassim">Mocassim</button>
+    <button data-categoria="Sapatênis">Sapatênis</button>
+    <button data-categoria="Sapato">Sapato</button>
+    <button data-categoria="Scarpin">Scarpin</button>
+    </div>
+    <details class="filtro-preco" id="filtro-preco">
+  <summary id="texto-preco">Preço ▾</summary>
+
+  <div class="menu-preco">
+    <label><input type="radio" name="preco" value="todos" checked> Todos os preços</label>
+    <label><input type="radio" name="preco" value="0-100"> Até R$ 100</label>
+    <label><input type="radio" name="preco" value="100-150"> R$ 100 a R$ 150</label>
+    <label><input type="radio" name="preco" value="150-200"> R$ 150 a R$ 200</label>
+    <label><input type="radio" name="preco" value="200-999999"> Acima de R$ 200</label>
+  </div>
+</details>
+
+ <details class="filtro-cor" id="filtro-cor">
+  <summary id="texto-cor">Cor ▾</summary>
+
+  <div class="menu-cor">
+    <label>
+      <input type="checkbox" name="cor" value="preto">
+      <span class="bolinha" style="background:#000"></span>
+      <small>Preto</small>
+    </label>
+
+    <label>
+      <input type="checkbox" name="cor" value="branco">
+      <span class="bolinha" style="background:#fff"></span>
+      <small>Branco</small>
+    </label>
+
+    <label>
+      <input type="checkbox" name="cor" value="bege">
+      <span class="bolinha" style="background:#d9c3a5"></span>
+      <small>Bege</small>
+    </label>
+
+    <label>
+      <input type="checkbox" name="cor" value="rosa">
+      <span class="bolinha" style="background:#f4a6b8"></span>
+      <small>Rosa</small>
+    </label>
+
+    <label>
+      <input type="checkbox" name="cor" value="marrom">
+      <span class="bolinha" style="background:#7b4a2d"></span>
+      <small>Marrom</small>
+    </label>
+
+    <label>
+      <input type="checkbox" name="cor" value="vermelho">
+      <span class="bolinha" style="background:#c62828"></span>
+      <small>Vermelho</small>
+    </label>
+
+    <label>
+      <input type="checkbox" name="cor" value="azul">
+      <span class="bolinha" style="background:#1e5aa8"></span>
+      <small>Azul</small>
+    </label>
+
+    <label>
+      <input type="checkbox" name="cor" value="verde">
+      <span class="bolinha" style="background:#2e7d32"></span>
+      <small>Verde</small>
+    </label>
+  </div>
+</details>
 </body>
 <link rel="stylesheet" href="css/buscar.css">
 </html>
