@@ -1,0 +1,91 @@
+.caixa-upload {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  
+  width: 100%;
+  max-width: 650px;
+  height: 170px;
+  
+  background-color: #ffffff;
+  border: 1.5px solid #214b39; /* Borda salmão/rosada */
+  border-radius: 16px;
+  cursor: pointer;
+  transition: background-color 0.2s;
+  margin-left: 230px;
+  margin-top: 20px;
+}
+
+.caixa-upload:hover {
+  background-color: #fff8f6; /* Leve destaque ao passar o mouse */
+}
+
+.circulo-mais {
+  width: 44px;
+  height: 44px;
+  background-color: #486d4e; /* Círculo salmão */
+  color: #222222;
+  border-radius: 50%;
+  
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 24px;
+  font-weight: bold;
+  margin-bottom: 10px;
+}
+
+.titulo-upload {
+  font-size: 16px;
+  font-weight: 700;
+  color: #222222;
+}
+
+.subtitulo-upload {
+  font-size: 12px;
+  color: #999999;
+  margin-top: 2px;
+}
+
+.tituloNovoSapato{
+color: #fdfdf1;
+font-family: 'Montserrat', sans-serif;
+font-size: 20px;
+background-color: #2F4845;
+padding: 10px;
+font-size: 10px;
+
+}
+/*estilo cadastro input*/
+.campos-cadastro-sapato{
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    margin-top: 20px;
+}
+.input-sapato-nome,.input-cadastro-preco,.input-cadastro-descricao,.input-cadastro-quantidade{
+    width: 500px;
+    height: 30px;
+    margin-bottom: 10px;
+    padding: 5px;
+    border: 1px solid #283a2b;
+    border-radius: 4px;
+}
+.botao-publicar-sapato{
+    width: 280px;
+    height: 50px;
+    background-color: #2F4845;
+    color: #fdfdf1;
+    border: none;
+    border-radius: 15px;
+    cursor: pointer;
+    font-size: 16px;
+}
+.voltar-link {
+ text-decoration: none;
+  color: inherit;
+  outline: none; 
+  font-size: 13px;
+}

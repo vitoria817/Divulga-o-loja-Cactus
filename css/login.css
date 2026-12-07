@@ -1,0 +1,61 @@
+body{ 
+margin: 0;
+min-height: 100vh;
+background: 
+linear-gradient(300deg, rgba(255, 255, 255, 0) 0%, #f2f2f5 65%),
+radial-gradient(circle at 12% 20%, #0f963e 0%, #39573b 50%, transparent 43%);
+background-repeat: no-repeat;
+background-color: #fdfdf1;
+}
+
+.login-google{
+text-align: center;
+font-size: 16px; 
+font-family: Arial, sans-serif;
+color: #3b4d45;
+margin-top: 100px;
+background-color: rgba(10, 60, 30, 0.3);
+backdrop-filter: blur(15px);
+-webkit-backdrop-filter: blur(15px);
+border-radius: 10px;
+width: 180px;
+padding: 100px;
+margin-left: 380px;
+height: 250px;
+border: 1px solid rgba(6, 59, 14, 0.3);
+}
+#login-title{
+margin-top: -50px;
+margin-bottom: 20px;
+white-space: nowrap; /* Obriga o texto a ficar em uma linha só */
+font-size: 30px;
+margin-left: -47px;
+font-weight: 520;
+}
+#login-subtitle{
+margin-top: -17px;
+font-size: 16px;
+white-space: nowrap;
+margin-left: -8px;
+}
+.login-input{
+margin-top: 20px;
+width: 220px;
+height: 13px;
+border: 1px solid #ccc;
+border-radius: 5px;
+padding: 10px;
+margin-left: -30px;
+background-color: rgba(255, 255, 254, 0.8);
+}
+.login-button{
+margin-top: 20px;
+width: 220px;
+height: 40px;
+background-color: #274e34;
+color: white;
+border: none;
+border-radius: 5px;
+cursor: pointer;
+margin-left: -20px;
+}

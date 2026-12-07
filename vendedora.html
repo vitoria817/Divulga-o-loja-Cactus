@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+    <title>Login vendedora</title>
+</head>
+<body>
+    <div class="tituloNovoSapato">
+        <a href="buscar.html" class="voltar-link">
+            <p class="voltar">Voltar</p>
+        </a>
+        <h1>Novo sapato</h1>
+    </div>
+    <label for="upload-fotos" class="caixa-upload">
+  <div class="circulo-mais">+</div>
+  <span class="titulo-upload">Adicionar fotos</span>
+  <span class="subtitulo-upload">Até 5 fotos do sapato</span>
+  
+  <!-- O input real fica escondido, mas conectado pelo "id" -->
+  <input type="file" id="upload-fotos" accept="image/*" multiple hidden>
+</label>
+    <!-- campos para cadastrar os novos sapatos -->
+     <div class="campos-cadastro-sapato">
+        <input type="text" placeholder="Nome do sapato" class="input-sapato-nome">
+        <br>
+        <input type="number" placeholder="Preço" class="input-cadastro-preco" step="0.01">
+        <br>
+        <input type="text" placeholder="Descrição do sapato" class="input-cadastro-descricao">
+        <br>
+        <button class="botao-publicar-sapato">Publicar na Revista</button>
+     </div>
+</body>
+<link rel="stylesheet" href="css/vendedora.css">
+</html>
