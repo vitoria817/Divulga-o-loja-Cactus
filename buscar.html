@@ -4,107 +4,103 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+    <link rel="stylesheet" href="css/buscar.css">
     <title>Buscar</title>
 </head>
 <body>
     <div class="containerPesquisa">
-    <a href="login.html">  <!-- Link para a página da vendedora na imagem da cactus-->
-        <img src="C:\Users\mohrv\OneDrive\Imagens\Logo Cactus em Fundo Verde Escuro.png"
-         alt="Logo Cactus" class="logo-image">
-         </a> 
-         <h1 class="logoBuscar">Buscar</h1>
-         <p class="textoBuscar">Pesquise por nome ou categoria...</p>
+        <a href="login.html">
+            <img src="img/Logo Cactus em Fundo Verde Escuro.png" alt="Logo Cactus" class="logo-image">
+        </a>
+        <div class="textosCabecalho">
+            <h1 class="logoBuscar">Buscar</h1>
+            <p class="textoBuscar">Pesquise por nome ou categoria...</p>
+        </div>
     </div>
-     <div class="navigation">
-        
+
+    <div class="navigation">
         <a href="buscar.html" class="nav-link">Buscar</a>
         <a href="favoritos.html" class="nav-link">Favoritos</a>
         <a href="avaliar.html" class="nav-link">Avaliar</a>
     </div>
+
     <div class="pesquisa-container">
         <input type="text" placeholder="Ex: Sandália, bota, tênis..." class="pesquisa-input">
         <i class="fa-solid fa-magnifying-glass"></i>
         <button class="pesquisa-button">Buscar</button>
     </div>
+
     <div class="categorias">
         <button class="ativo" data-categoria="todos">Todos</button>
-    <button data-categoria="tenis">Tênis</button>
-    <button data-categoria="sandalia">Sandália</button>
-    <button data-categoria="salto">Salto</button>
-    <button data-categoria="Chinelo">Chinelo</button>
-    <button data-categoria="Rasteirinha">Rasteirinha</button>
-    <button data-categoria="Infantil">Infantil</button>
-    <button data-categoria="Mocassim">Mocassim</button>
-    <button data-categoria="Sapatênis">Sapatênis</button>
-    <button data-categoria="Sapato">Sapato</button>
-    <button data-categoria="Scarpin">Scarpin</button>
+        <button data-categoria="tenis">Tênis</button>
+        <button data-categoria="sandalia">Sandália</button>
+        <button data-categoria="salto">Salto</button>
+        <button data-categoria="Chinelo">Chinelo</button>
+        <button data-categoria="Rasteirinha">Rasteirinha</button>
+        <button data-categoria="Infantil">Infantil</button>
+        <button data-categoria="Mocassim">Mocassim</button>
+        <button data-categoria="Sapatênis">Sapatênis</button>
+        <button data-categoria="Sapato">Sapato</button>
+        <button data-categoria="Scarpin">Scarpin</button>
     </div>
+
     <details class="filtro-preco" id="filtro-preco">
-  <summary id="texto-preco">Preço ▾</summary>
+        <summary id="texto-preco">Preço ▾</summary>
+        <div class="menu-preco">
+            <label><input type="radio" name="preco" value="todos" checked> Todos os preços</label>
+            <label><input type="radio" name="preco" value="0-100"> Até R$ 100</label>
+            <label><input type="radio" name="preco" value="100-150"> R$ 100 a R$ 150</label>
+            <label><input type="radio" name="preco" value="150-200"> R$ 150 a R$ 200</label>
+            <label><input type="radio" name="preco" value="200-999999"> Acima de R$ 200</label>
+        </div>
+    </details>
 
-  <div class="menu-preco">
-    <label><input type="radio" name="preco" value="todos" checked> Todos os preços</label>
-    <label><input type="radio" name="preco" value="0-100"> Até R$ 100</label>
-    <label><input type="radio" name="preco" value="100-150"> R$ 100 a R$ 150</label>
-    <label><input type="radio" name="preco" value="150-200"> R$ 150 a R$ 200</label>
-    <label><input type="radio" name="preco" value="200-999999"> Acima de R$ 200</label>
-  </div>
-</details>
+    <details class="filtro-cor" id="filtro-cor">
+        <summary id="texto-cor">Cor ▾</summary>
+        <div class="menu-cor">
+            <label>
+                <input type="checkbox" name="cor" value="preto">
+                <span class="bolinha" style="background:#000"></span>
+                <small>Preto</small>
+            </label>
+            <label>
+                <input type="checkbox" name="cor" value="branco">
+                <span class="bolinha" style="background:#fff"></span>
+                <small>Branco</small>
+            </label>
+            <label>
+                <input type="checkbox" name="cor" value="bege">
+                <span class="bolinha" style="background:#d9c3a5"></span>
+                <small>Bege</small>
+            </label>
+            <label>
+                <input type="checkbox" name="cor" value="rosa">
+                <span class="bolinha" style="background:#f4a6b8"></span>
+                <small>Rosa</small>
+            </label>
+            <label>
+                <input type="checkbox" name="cor" value="marrom">
+                <span class="bolinha" style="background:#7b4a2d"></span>
+                <small>Marrom</small>
+            </label>
+            <label>
+                <input type="checkbox" name="cor" value="vermelho">
+                <span class="bolinha" style="background:#c62828"></span>
+                <small>Vermelho</small>
+            </label>
+            <label>
+                <input type="checkbox" name="cor" value="azul">
+                <span class="bolinha" style="background:#1e5aa8"></span>
+                <small>Azul</small>
+            </label>
+            <label>
+                <input type="checkbox" name="cor" value="verde">
+                <span class="bolinha" style="background:#2e7d32"></span>
+                <small>Verde</small>
+            </label>
+        </div>
+    </details>
 
- <details class="filtro-cor" id="filtro-cor">
-  <summary id="texto-cor">Cor ▾</summary>
-
-  <div class="menu-cor">
-    <label>
-      <input type="checkbox" name="cor" value="preto">
-      <span class="bolinha" style="background:#000"></span>
-      <small>Preto</small>
-    </label>
-
-    <label>
-      <input type="checkbox" name="cor" value="branco">
-      <span class="bolinha" style="background:#fff"></span>
-      <small>Branco</small>
-    </label>
-
-    <label>
-      <input type="checkbox" name="cor" value="bege">
-      <span class="bolinha" style="background:#d9c3a5"></span>
-      <small>Bege</small>
-    </label>
-
-    <label>
-      <input type="checkbox" name="cor" value="rosa">
-      <span class="bolinha" style="background:#f4a6b8"></span>
-      <small>Rosa</small>
-    </label>
-
-    <label>
-      <input type="checkbox" name="cor" value="marrom">
-      <span class="bolinha" style="background:#7b4a2d"></span>
-      <small>Marrom</small>
-    </label>
-
-    <label>
-      <input type="checkbox" name="cor" value="vermelho">
-      <span class="bolinha" style="background:#c62828"></span>
-      <small>Vermelho</small>
-    </label>
-
-    <label>
-      <input type="checkbox" name="cor" value="azul">
-      <span class="bolinha" style="background:#1e5aa8"></span>
-      <small>Azul</small>
-    </label>
-
-    <label>
-      <input type="checkbox" name="cor" value="verde">
-      <span class="bolinha" style="background:#2e7d32"></span>
-      <small>Verde</small>
-    </label>
-  </div>
-</details>
+    <script src="js/buscar.js"></script>
 </body>
-<link rel="stylesheet" href="css/buscar.css">
-<script src="js/buscar.js"></script>
 </html>
