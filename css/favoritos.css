@@ -1,0 +1,66 @@
+body{
+    background-color: #fdfdf1;
+}
+.containerFavoritos{
+background-color: #2F4845;
+padding: 20px;
+height: 50px;
+}
+/* Estilos para a barra de navegação */
+.navigation{
+    background-color: #e2e2e2;
+    padding: 12px;
+    font-family: 'Montserrat', sans-serif;
+    color: rgb(65, 65, 65);
+    font-size: 14px;
+    display: flex;
+    gap: 265px;
+    justify-content: center;
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    right: 0;
+}
+a{
+     text-decoration: none;
+     color: inherit;
+}
+.nav-link {
+    padding: 4px;
+    border: 2px solid transparent;
+    border-radius: 100px;
+    transition: 0.3s;
+    font-weight: bold;
+
+}
+
+.nav-link:hover {
+ color:  #fdfdf1;
+    background-color: #2F4845;
+    border-radius: 12px;
+    box-shadow: 0 0 8px #2F4845;
+}
+.tituloFavoritoSapato{
+    font-family: 'Montserrat', sans-serif;
+    color: #fdfdf1;
+    font-size: 20px;
+    margin-top: 15px;
+    margin-bottom: 20px;
+    margin-left: 85px;
+}
+.logo-image{
+    width: 70px;
+    position: relative;
+    top: -85px;
+    border-radius: 50px;
+    margin-left: 8px;
+    border: 2px solid #f1f5de;
+}
+.descricaoFavorito{
+    color: #a6a6a6;
+    font-family: 'Montserrat', sans-serif;
+    margin-top: -20px;
+    margin-bottom: 20px;
+    margin-left: 85px;
+    font-size: 13px;
+}

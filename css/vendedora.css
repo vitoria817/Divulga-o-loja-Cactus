@@ -1,3 +1,6 @@
+body{
+    background-color: #fdfdf1;
+}
 .caixa-upload {
   display: flex;
   flex-direction: column;
@@ -65,12 +68,12 @@ font-size: 10px;
     justify-content: center;
     margin-top: 20px;
 }
-.input-sapato-nome,.input-cadastro-preco,.input-cadastro-descricao,.input-cadastro-quantidade{
+.input-sapato-nome,.input-cadastro-preco,.input-cadastro-quantidade{
     width: 500px;
     height: 30px;
     margin-bottom: 10px;
     padding: 5px;
-    border: 1px solid #283a2b;
+    border: 1px solid #d8d8d8;
     border-radius: 4px;
 }
 .botao-publicar-sapato{
@@ -88,4 +91,92 @@ font-size: 10px;
   color: inherit;
   outline: none; 
   font-size: 13px;
+}
+.input-cadastro-descricao{
+width: 500px;
+height: 80px;
+margin-bottom: 10px;
+padding: 5px;
+border: 1px solid #d7d7d7;
+border-radius: 4px;
+}
+.filtro-cor {
+  position: relative;
+  display: inline-block;
+}
+
+.filtro-cor summary {
+  list-style: none;
+  cursor: pointer;
+  padding: 8px 16px;
+  background: #fff;
+  border: 1px solid #ece8e1;
+  border-radius: 5px;
+  font-size: 14px;
+}
+
+.filtro-cor summary::-webkit-details-marker {
+  display: none;
+}
+
+.filtro-cor[data-ativo="true"] summary {
+  background: #29453e;
+  color: #fff;
+}
+
+.menu-cor {
+  top: 200%;
+  left: 0;
+  z-index: 10;
+  width: 240px;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 12px;
+  padding: 16px;
+  background: #fff;
+  border-radius: 5px;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.15);
+}
+
+.menu-cor label {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  cursor: pointer;
+}
+
+.menu-cor input {
+  display: none;
+}
+
+.bolinha {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  border: 1px solid #ccc;
+}
+
+.menu-cor input:checked + .bolinha {
+  border: 3px solid #29453e;
+}
+
+.menu-cor small {
+  font-size: 11px;
+}
+#texto-cor:hover{
+background-color: #e5f8ee;
+}
+#texto-preco:hover{
+background-color: #3a5d4a;
+}
+#texto-cor{
+  margin-top:-237px;
+  margin-left: 250px;
+  width: 200px;
+}
+.input-cadastro-preco{
+     width:200px;
+     margin-left: -300px;
+
 }
