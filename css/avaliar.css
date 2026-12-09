@@ -81,6 +81,7 @@ a {
     right: 0;
     border-top: 1px solid #d8d8d8;
     box-shadow: 0 -3px 12px rgba(0, 0, 0, 0.1);
+    z-index: 10;
 }
 
 .nav-link {
@@ -263,9 +264,21 @@ a {
         padding: 6px 10px;
     }
 
+    /* Avaliar fixo no rodapé, acima da barra de navegação */
     .DeixeAvaliacao {
-        margin-top: 60px;
-        padding-bottom: 18px;
+        position: fixed;
+        bottom: 52px;
+        left: 0;
+        right: 0;
+        width: 100%;
+        max-width: 100%;
+        margin: 0;
+        padding-bottom: 16px;
+        border-radius: 16px 16px 0 0;
+        box-shadow: 0 -4px 14px rgba(0, 0, 0, 0.15);
+        z-index: 5;
+        max-height: 60vh;
+        overflow-y: auto;
     }
 
     .subtituloEstrela {
