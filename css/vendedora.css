@@ -1,36 +1,46 @@
-body{
-    background-color: #fdfdf1;
+body {
+  background-color: #fdfdf1;
+  margin: 0;
+  padding: 0 16px 24px;
+  box-sizing: border-box;
 }
+
+*,
+*::before,
+*::after {
+  box-sizing: inherit;
+}
+
+/* ---------- Upload ---------- */
 .caixa-upload {
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  
+
   width: 100%;
   max-width: 650px;
   height: 170px;
-  
+
   background-color: #ffffff;
-  border: 1.5px solid #214b39; /* Borda salmão/rosada */
+  border: 1.5px solid #214b39;
   border-radius: 16px;
   cursor: pointer;
   transition: background-color 0.2s;
-  margin-left: 230px;
-  margin-top: 20px;
+  margin: 20px auto 0; /* centraliza em qualquer tela */
 }
 
 .caixa-upload:hover {
-  background-color: #fff8f6; /* Leve destaque ao passar o mouse */
+  background-color: #fff8f6;
 }
 
 .circulo-mais {
   width: 44px;
   height: 44px;
-  background-color: #486d4e; /* Círculo salmão */
+  background-color: #486d4e;
   color: #222222;
   border-radius: 50%;
-  
+
   display: flex;
   align-items: center;
   justify-content: center;
@@ -43,63 +53,85 @@ body{
   font-size: 16px;
   font-weight: 700;
   color: #222222;
+  text-align: center;
 }
 
 .subtitulo-upload {
   font-size: 12px;
   color: #999999;
   margin-top: 2px;
+  text-align: center;
 }
 
-.tituloNovoSapato{
-color: #fdfdf1;
-font-family: 'Montserrat', sans-serif;
-font-size: 20px;
-background-color: #2F4845;
-padding: 10px;
-font-size: 10px;
+.tituloNovoSapato {
+  color: #fdfdf1;
+  font-family: 'Montserrat', sans-serif;
+  font-size: 10px;
+  background-color: #2F4845;
+  padding: 10px;
+}
 
+/* ---------- Formulário ---------- */
+.campos-cadastro-sapato {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  max-width: 650px;
+  margin: 20px auto 0;
 }
-/*estilo cadastro input*/
-.campos-cadastro-sapato{
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    margin-top: 20px;
+
+.input-sapato-nome,
+.input-cadastro-preco,
+.input-cadastro-quantidade,
+.input-cadastro-descricao {
+  width: 100%;
+  max-width: 500px;
+  margin-bottom: 10px;
+  padding: 5px 8px;
+  border: 1px solid #d8d8d8;
+  border-radius: 4px;
+  font-size: 16px; /* evita zoom automático no iPhone */
 }
-.input-sapato-nome,.input-cadastro-preco,.input-cadastro-quantidade{
-    width: 500px;
-    height: 30px;
-    margin-bottom: 10px;
-    padding: 5px;
-    border: 1px solid #d8d8d8;
-    border-radius: 4px;
+
+.input-sapato-nome,
+.input-cadastro-preco,
+.input-cadastro-quantidade {
+  height: 36px;
 }
-.botao-publicar-sapato{
-    width: 280px;
-    height: 50px;
-    background-color: #2F4845;
-    color: #fdfdf1;
-    border: none;
-    border-radius: 15px;
-    cursor: pointer;
-    font-size: 16px;
+
+.input-cadastro-descricao {
+  height: 80px;
+  resize: vertical;
 }
+
+/* Preço: antes usava margin-left negativo, agora usa largura própria */
+.input-cadastro-preco {
+  max-width: 500px;
+  margin-left: 0;
+}
+
+.botao-publicar-sapato {
+  width: 100%;
+  max-width: 280px;
+  height: 50px;
+  background-color: #2F4845;
+  color: #fdfdf1;
+  border: none;
+  border-radius: 15px;
+  cursor: pointer;
+  font-size: 16px;
+}
+
 .voltar-link {
- text-decoration: none;
+  text-decoration: none;
   color: inherit;
-  outline: none; 
+  outline: none;
   font-size: 13px;
 }
-.input-cadastro-descricao{
-width: 500px;
-height: 80px;
-margin-bottom: 10px;
-padding: 5px;
-border: 1px solid #d7d7d7;
-border-radius: 4px;
-}
+
+/* ---------- Filtro de cor ---------- */
 .filtro-cor {
   position: relative;
   display: inline-block;
@@ -125,10 +157,12 @@ border-radius: 4px;
 }
 
 .menu-cor {
-  top: 200%;
+  position: absolute;
+  top: 110%;
   left: 0;
   z-index: 10;
   width: 240px;
+  max-width: calc(100vw - 32px); /* nunca passa da tela */
   display: grid;
   grid-template-columns: repeat(4, 1fr);
   gap: 12px;
@@ -164,19 +198,57 @@ border-radius: 4px;
 .menu-cor small {
   font-size: 11px;
 }
-#texto-cor:hover{
-background-color: #e5f8ee;
-}
-#texto-preco:hover{
-background-color: #3a5d4a;
-}
-#texto-cor{
-  margin-top:-237px;
-  margin-left: 250px;
-  width: 200px;
-}
-.input-cadastro-preco{
-     width:200px;
-     margin-left: -300px;
 
+#texto-cor {
+  width: 100%;
+  max-width: 200px;
+  margin: 0; /* removidas as margens fixas/negativas */
+}
+
+#texto-cor:hover {
+  background-color: #e5f8ee;
+}
+
+#texto-preco:hover {
+  background-color: #3a5d4a;
+}
+
+/* ---------- Tablet / notebook pequeno ---------- */
+@media (max-width: 1024px) {
+  .caixa-upload,
+  .campos-cadastro-sapato {
+    max-width: 90%;
+  }
+}
+
+/* ---------- Celular ---------- */
+@media (max-width: 600px) {
+  body {
+    padding: 0 12px 20px;
+  }
+
+  .caixa-upload {
+    height: 140px;
+    max-width: 100%;
+  }
+
+  .campos-cadastro-sapato {
+    max-width: 100%;
+  }
+
+  .input-sapato-nome,
+  .input-cadastro-preco,
+  .input-cadastro-quantidade,
+  .input-cadastro-descricao,
+  #texto-cor {
+    max-width: 100%;
+  }
+
+  .botao-publicar-sapato {
+    max-width: 100%;
+  }
+
+  .tituloNovoSapato {
+    font-size: 12px;
+  }
 }

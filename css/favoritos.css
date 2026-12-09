@@ -81,10 +81,54 @@ a{
     border-radius: 100px;
     transition: 0.3s;
     font-weight: 600;
+    text-align: center;
 }
 .nav-link:hover{
     color: #fdfdf1;
     background-color: #2F4845;
     border-radius: 12px;
     box-shadow: 0 0 8px #2F4845;
+}
+
+/* ========== NOTEBOOK ========== */
+
+@media (min-width: 900px) {
+    .containerFavoritos{
+        padding: 8px 40px;
+    }
+}
+
+/* ========== CELULAR ========== */
+
+@media (max-width: 600px) {
+    body{
+        padding-bottom: 70px;
+    }
+
+    .containerFavoritos{
+        padding: 8px 14px;
+        column-gap: 10px;
+    }
+
+    .containerFavoritos > .logo-image{
+        width: 42px;
+        height: 42px;
+    }
+
+    .tituloFavoritoSapato{
+        font-size: 15px;
+    }
+
+    .descricaoFavorito{
+        font-size: 11px;
+    }
+
+    .navigation{
+        font-size: 12px;
+        padding: 10px 0;
+    }
+
+    .nav-link{
+        padding: 6px 10px;
+    }
 }

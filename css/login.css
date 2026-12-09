@@ -1,61 +1,226 @@
-body{ 
-margin: 0;
-min-height: 100vh;
-background: 
-linear-gradient(300deg, rgba(255, 255, 255, 0) 0%, #f2f2f5 65%),
-radial-gradient(circle at 12% 20%, #0f963e 0%, #39573b 50%, transparent 43%);
-background-repeat: no-repeat;
-background-color: #fdfdf1;
+body{
+  margin: 0;
+  min-height: 100vh;
+  min-height: 100dvh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  box-sizing: border-box;
+  padding: 20px;
+  font-family: "Segoe UI", Roboto, Arial, sans-serif;
+  background:
+    radial-gradient(circle at 12% 18%, rgba(15, 150, 62, 0.85) 0%, rgba(57, 87, 59, 0.45) 28%, transparent 50%),
+    radial-gradient(circle at 88% 85%, rgba(39, 78, 52, 0.55) 0%, transparent 45%),
+    radial-gradient(circle at 80% 15%, rgba(190, 230, 200, 0.6) 0%, transparent 40%),
+    linear-gradient(300deg, #f2f2f5 0%, #fdfdf1 100%);
+  background-repeat: no-repeat;
+  background-attachment: fixed;
+  background-color: #fdfdf1;
 }
 
 .login-google{
-text-align: center;
-font-size: 16px; 
-font-family: Arial, sans-serif;
-color: #3b4d45;
-margin-top: 100px;
-background-color: rgba(10, 60, 30, 0.3);
-backdrop-filter: blur(15px);
--webkit-backdrop-filter: blur(15px);
-border-radius: 10px;
-width: 180px;
-padding: 100px;
-margin-left: 380px;
-height: 250px;
-border: 1px solid rgba(6, 59, 14, 0.3);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  width: 400px;
+  max-width: 100%;
+  min-height: 460px;
+  padding: 44px 40px;
+  text-align: center;
+  font-size: 16px;
+  color: #2f4a3a;
+  background: linear-gradient(145deg, rgba(255, 255, 255, 0.45), rgba(255, 255, 255, 0.15));
+  backdrop-filter: blur(22px) saturate(140%);
+  -webkit-backdrop-filter: blur(22px) saturate(140%);
+  border-radius: 20px;
+  border: 1px solid rgba(255, 255, 255, 0.55);
+  box-shadow:
+    0 20px 50px rgba(15, 60, 30, 0.25),
+    inset 0 1px 0 rgba(255, 255, 255, 0.6);
 }
+
 #login-title{
-margin-top: -50px;
-margin-bottom: 20px;
-white-space: nowrap; /* Obriga o texto a ficar em uma linha só */
-font-size: 30px;
-margin-left: -47px;
-font-weight: 520;
+  margin: 0 0 8px 0;
+  white-space: nowrap;
+  font-size: 30px;
+  font-weight: 600;
+  letter-spacing: -0.5px;
+  color: #17372a;
 }
+
 #login-subtitle{
-margin-top: -17px;
-font-size: 16px;
-white-space: nowrap;
-margin-left: -8px;
+  margin: 0 0 14px 0;
+  font-size: 15px;
+  white-space: nowrap;
+  color: #4a6556;
 }
+
 .login-input{
-margin-top: 20px;
-width: 220px;
-height: 13px;
-border: 1px solid #ccc;
-border-radius: 5px;
-padding: 10px;
-margin-left: -30px;
-background-color: rgba(255, 255, 254, 0.8);
+  box-sizing: border-box;
+  margin-top: 16px;
+  width: 100%;
+  height: 46px;
+  padding: 0 14px;
+  font-family: inherit;
+  font-size: 15px;
+  color: #1f3a2c;
+  border: 1px solid rgba(39, 78, 52, 0.18);
+  border-radius: 10px;
+  background-color: rgba(255, 255, 255, 0.75);
+  outline: none;
+  transition: border-color 0.2s, box-shadow 0.2s, background-color 0.2s;
 }
+
+.login-input::placeholder{
+  color: #8a9d92;
+}
+
+.login-input:focus{
+  border-color: #0f963e;
+  background-color: #fff;
+  box-shadow: 0 0 0 4px rgba(15, 150, 62, 0.18);
+}
+
 .login-button{
-margin-top: 20px;
-width: 220px;
-height: 40px;
-background-color: #274e34;
-color: white;
-border: none;
-border-radius: 5px;
-cursor: pointer;
-margin-left: -20px;
+  box-sizing: border-box;
+  margin-top: 22px;
+  width: 100%;
+  height: 46px;
+  font-family: inherit;
+  font-size: 15px;
+  font-weight: 600;
+  letter-spacing: 0.3px;
+  background: linear-gradient(135deg, #1f6b3a, #274e34);
+  color: #fff;
+  border: none;
+  border-radius: 10px;
+  cursor: pointer;
+  box-shadow: 0 6px 16px rgba(39, 78, 52, 0.35);
+  transition: transform 0.15s, box-shadow 0.2s, filter 0.2s;
+}
+
+.login-button:hover{
+  transform: translateY(-1px);
+  filter: brightness(1.08);
+  box-shadow: 0 10px 22px rgba(39, 78, 52, 0.4);
+}
+
+.login-button:active{
+  transform: translateY(0);
+  box-shadow: 0 4px 10px rgba(39, 78, 52, 0.3);
+}
+
+/* Google login button styles */
+.login-google-button{
+  position: relative;
+  box-sizing: border-box;
+  width: 100%;
+  height: 46px;
+  margin-top: 14px;
+  padding: 0 16px 0 44px;
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 500;
+  color: #3c4043;
+  background-color: #fff;
+  border: 1px solid #dadce0;
+  border-radius: 10px;
+  cursor: pointer;
+  transition: background-color 0.2s, box-shadow 0.2s, transform 0.15s;
+}
+
+.login-google-button:hover{
+  background-color: #f8f9fa;
+  transform: translateY(-1px);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+}
+
+/* anel colorido do "G" */
+.login-google-button::before{
+  content: "";
+  position: absolute;
+  left: 16px;
+  top: 50%;
+  width: 18px;
+  height: 18px;
+  transform: translateY(-50%);
+  border-radius: 50%;
+  background: conic-gradient(
+    #ea4335 0 40deg,
+    transparent 0 90deg,
+    #4285f4 0 135deg,
+    #34a853 0 225deg,
+    #fbbc05 0 315deg,
+    #ea4335 0
+  );
+  -webkit-mask: radial-gradient(farthest-side, transparent 58%, #000 60%);
+  mask: radial-gradient(farthest-side, transparent 58%, #000 60%);
+}
+
+/* barra horizontal do "G" */
+.login-google-button::after{
+  content: "";
+  position: absolute;
+  left: 25px;
+  top: 50%;
+  width: 9px;
+  height: 3.5px;
+  transform: translateY(-50%);
+  background-color: #4285f4;
+}
+
+/* ========== NOTEBOOK ========== */
+
+@media (min-width: 900px) {
+  .login-google{
+    width: 440px;
+    min-height: 500px;
+    padding: 52px 48px;
+  }
+
+  #login-title{
+    font-size: 32px;
+  }
+}
+
+/* ========== CELULAR ========== */
+
+@media (max-width: 600px) {
+  body{
+    padding: 14px;
+    background-attachment: scroll;
+  }
+
+  .login-google{
+    min-height: 0;
+    padding: 32px 22px;
+    border-radius: 16px;
+  }
+
+  #login-title{
+    font-size: 25px;
+    white-space: normal;
+  }
+
+  #login-subtitle{
+    font-size: 14px;
+    white-space: normal;
+  }
+
+  .login-input{
+    font-size: 16px; /* evita zoom automático no iPhone */
+  }
+}
+
+/* celulares muito pequenos */
+@media (max-width: 360px) {
+  .login-google{
+    padding: 26px 16px;
+  }
+
+  #login-title{
+    font-size: 22px;
+  }
 }
