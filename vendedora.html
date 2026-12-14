@@ -13,78 +13,80 @@
         </a>
         <h1>Novo sapato</h1>
     </div>
+
     <label for="upload-fotos" class="caixa-upload">
-  <div class="circulo-mais">+</div>
-  <span class="titulo-upload">Adicionar fotos</span>
-  <span class="subtitulo-upload">Até 5 fotos do sapato</span>
-  
-  <!-- O input real fica escondido, mas conectado pelo "id" -->
-  <input type="file" id="upload-fotos" accept="image/*" multiple hidden>
-</label>
+        <div class="circulo-mais">+</div>
+        <span class="titulo-upload">Adicionar fotos</span>
+        <input type="file" id="upload-fotos" accept="image/*" multiple hidden>
+    </label>
+
     <!-- campos para cadastrar os novos sapatos -->
-     <div class="campos-cadastro-sapato">
+    <div class="campos-cadastro-sapato">
         <input type="text" placeholder="Nome do sapato" class="input-sapato-nome">
-        <br>
-        <input type="number" placeholder="Preço" class="input-cadastro-preco" step="0.01">
-        <br>
+
+        <div class="linha-preco-cor">
+            <input type="number" placeholder="Preço" class="input-cadastro-preco" step="0.01">
+
+            <details class="filtro-cor" id="filtro-cor">
+                <summary id="texto-cor">Cor ▾</summary>
+
+                <div class="menu-cor">
+                    <label>
+                        <input type="checkbox" name="cor" value="preto">
+                        <span class="bolinha" style="background:#000"></span>
+                        <small>Preto</small>
+                    </label>
+
+                    <label>
+                        <input type="checkbox" name="cor" value="branco">
+                        <span class="bolinha" style="background:#fff"></span>
+                        <small>Branco</small>
+                    </label>
+
+                    <label>
+                        <input type="checkbox" name="cor" value="bege">
+                        <span class="bolinha" style="background:#d9c3a5"></span>
+                        <small>Bege</small>
+                    </label>
+
+                    <label>
+                        <input type="checkbox" name="cor" value="rosa">
+                        <span class="bolinha" style="background:#f4a6b8"></span>
+                        <small>Rosa</small>
+                    </label>
+
+                    <label>
+                        <input type="checkbox" name="cor" value="marrom">
+                        <span class="bolinha" style="background:#7b4a2d"></span>
+                        <small>Marrom</small>
+                    </label>
+
+                    <label>
+                        <input type="checkbox" name="cor" value="vermelho">
+                        <span class="bolinha" style="background:#c62828"></span>
+                        <small>Vermelho</small>
+                    </label>
+
+                    <label>
+                        <input type="checkbox" name="cor" value="azul">
+                        <span class="bolinha" style="background:#1e5aa8"></span>
+                        <small>Azul</small>
+                    </label>
+
+                    <label>
+                        <input type="checkbox" name="cor" value="verde">
+                        <span class="bolinha" style="background:#2e7d32"></span>
+                        <small>Verde</small>
+                    </label>
+                </div>
+            </details>
+        </div>
+
         <input type="text" placeholder="Descrição do sapato" class="input-cadastro-descricao">
-        <br>
-        <button class="botao-publicar-sapato">Publicar na Revista</button>
-             <details class="filtro-cor" id="filtro-cor">
-  <summary id="texto-cor">Cor ▾</summary>
 
-  <div class="menu-cor">
-    <label>
-      <input type="checkbox" name="cor" value="preto">
-      <span class="bolinha" style="background:#000"></span>
-      <small>Preto</small>
-    </label>
-
-    <label>
-      <input type="checkbox" name="cor" value="branco">
-      <span class="bolinha" style="background:#fff"></span>
-      <small>Branco</small>
-    </label>
-
-    <label>
-      <input type="checkbox" name="cor" value="bege">
-      <span class="bolinha" style="background:#d9c3a5"></span>
-      <small>Bege</small>
-    </label>
-
-    <label>
-      <input type="checkbox" name="cor" value="rosa">
-      <span class="bolinha" style="background:#f4a6b8"></span>
-      <small>Rosa</small>
-    </label>
-
-    <label>
-      <input type="checkbox" name="cor" value="marrom">
-      <span class="bolinha" style="background:#7b4a2d"></span>
-      <small>Marrom</small>
-    </label>
-
-    <label>
-      <input type="checkbox" name="cor" value="vermelho">
-      <span class="bolinha" style="background:#c62828"></span>
-      <small>Vermelho</small>
-    </label>
-
-    <label>
-      <input type="checkbox" name="cor" value="azul">
-      <span class="bolinha" style="background:#1e5aa8"></span>
-      <small>Azul</small>
-    </label>
-
-    <label>
-      <input type="checkbox" name="cor" value="verde">
-      <span class="bolinha" style="background:#2e7d32"></span>
-      <small>Verde</small>
-    </label>
-  </div>
-</details>
-     </div>
-
+        <button type="button" id="botao-publicar-sapato" onclick="publicarSapato()">Publicar</button>
+    </div>
+    <script src="js/vendedora.js"></script> 
 </body>
 <link rel="stylesheet" href="css/vendedora.css">
 </html>

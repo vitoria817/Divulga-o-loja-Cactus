@@ -11,23 +11,20 @@ body {
   box-sizing: inherit;
 }
 
-/* ---------- Upload ---------- */
 .caixa-upload {
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: center;
-
   width: 100%;
   max-width: 650px;
   height: 170px;
-
   background-color: #ffffff;
   border: 1.5px solid #214b39;
   border-radius: 16px;
   cursor: pointer;
   transition: background-color 0.2s;
-  margin: 20px auto 0; /* centraliza em qualquer tela */
+  margin: 20px auto 0;
 }
 
 .caixa-upload:hover {
@@ -40,7 +37,6 @@ body {
   background-color: #486d4e;
   color: #222222;
   border-radius: 50%;
-
   display: flex;
   align-items: center;
   justify-content: center;
@@ -71,7 +67,6 @@ body {
   padding: 10px;
 }
 
-/* ---------- Formulário ---------- */
 .campos-cadastro-sapato {
   display: flex;
   flex-direction: column;
@@ -92,7 +87,7 @@ body {
   padding: 5px 8px;
   border: 1px solid #d8d8d8;
   border-radius: 4px;
-  font-size: 16px; /* evita zoom automático no iPhone */
+  font-size: 16px;
 }
 
 .input-sapato-nome,
@@ -106,13 +101,35 @@ body {
   resize: vertical;
 }
 
-/* Preço: antes usava margin-left negativo, agora usa largura própria */
-.input-cadastro-preco {
+.linha-preco-cor {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
   max-width: 500px;
-  margin-left: 0;
+  margin-bottom: 10px;
 }
 
-.botao-publicar-sapato {
+.linha-preco-cor .input-cadastro-preco {
+  width: 140px;
+  max-width: 140px;
+  margin-bottom: 0;
+}
+
+.linha-preco-cor .filtro-cor {
+  margin: 0;
+}
+
+.linha-preco-cor #texto-cor {
+  width: auto;
+  max-width: none;
+  height: 36px;
+  display: flex;
+  align-items: center;
+  padding: 0 16px;
+}
+
+#botao-publicar-sapato {
   width: 100%;
   max-width: 280px;
   height: 50px;
@@ -131,7 +148,6 @@ body {
   font-size: 13px;
 }
 
-/* ---------- Filtro de cor ---------- */
 .filtro-cor {
   position: relative;
   display: inline-block;
@@ -162,7 +178,7 @@ body {
   left: 0;
   z-index: 10;
   width: 240px;
-  max-width: calc(100vw - 32px); /* nunca passa da tela */
+  max-width: calc(100vw - 32px);
   display: grid;
   grid-template-columns: repeat(4, 1fr);
   gap: 12px;
@@ -202,7 +218,7 @@ body {
 #texto-cor {
   width: 100%;
   max-width: 200px;
-  margin: 0; /* removidas as margens fixas/negativas */
+  margin: 0;
 }
 
 #texto-cor:hover {
@@ -213,7 +229,6 @@ body {
   background-color: #3a5d4a;
 }
 
-/* ---------- Tablet / notebook pequeno ---------- */
 @media (max-width: 1024px) {
   .caixa-upload,
   .campos-cadastro-sapato {
@@ -221,7 +236,6 @@ body {
   }
 }
 
-/* ---------- Celular ---------- */
 @media (max-width: 600px) {
   body {
     padding: 0 12px 20px;
@@ -237,14 +251,11 @@ body {
   }
 
   .input-sapato-nome,
-  .input-cadastro-preco,
-  .input-cadastro-quantidade,
-  .input-cadastro-descricao,
-  #texto-cor {
+  .input-cadastro-descricao {
     max-width: 100%;
   }
 
-  .botao-publicar-sapato {
+  #botao-publicar-sapato {
     max-width: 100%;
   }
 

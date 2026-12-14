@@ -68,5 +68,5 @@ onAuthStateChanged(auth, async (usuario) => {
     return;
   }
 
-  window.location.href = PAGINA_DEPOIS_DO_LOGIN;
+  window.location.href = "vendedora.html";
 });
