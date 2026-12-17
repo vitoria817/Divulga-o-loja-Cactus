@@ -23,13 +23,13 @@
         <a href="favoritos.html" class="nav-link">Favoritos</a>
         <a href="avaliar.html" class="nav-link">Avaliar</a>
     </div>
-
+        <!--Barra de pesquisa-->
     <div class="pesquisa-container">
         <input type="text" placeholder="Ex: Sandália, bota, tênis..." class="pesquisa-input">
         <i class="fa-solid fa-magnifying-glass"></i>
         <button class="pesquisa-button">Buscar</button>
     </div>
-        <div id="lista-sapatos"></div> <!--div vazia para os cards-->
+        
     <div class="categorias">
         <button class="ativo" data-categoria="todos">Todos</button>
         <button data-categoria="tenis">Tênis</button>
@@ -54,7 +54,7 @@
             <label><input type="radio" name="preco" value="200-999999"> Acima de R$ 200</label>
         </div>
     </details>
-
+    
     <details class="filtro-cor" id="filtro-cor">
         <summary id="texto-cor">Cor ▾</summary>
         <div class="menu-cor">
@@ -100,7 +100,8 @@
             </label>
         </div>
     </details>
-
+        <div id="lista-sapatos"></div> <!--div vazia para os cards-->
+    <script src="js/buscar.js"></script>
     <link rel="stylesheet" href="css/style.css">
 </body>
 </html>

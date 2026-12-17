@@ -21,9 +21,9 @@ const upload = multer({
     fileFilter: (req, file, cb) => cb(null, /\.(jpe?g|png|webp)$/i.test(file.originalname))
 });
 
-// Abrir buscar.html ao acessar localhost:3000
+// Abrir index.html ao acessar localhost:3000
 app.get('/', (req, res) => {
-    res.sendFile(path.join(__dirname, '..', 'buscar.html'));
+    res.sendFile(path.join(__dirname, '..', 'index.html'));
 });
 
 // Salvar sapato

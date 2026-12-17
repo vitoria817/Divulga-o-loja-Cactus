@@ -1,17 +1,6 @@
-
-
-//função que devolve a lista de sapatos cadastrados:
-async function carregarsapatos(){
-    const respostaSapato = await fech ("/sapatos");//pede a lista ao servidor, onde devolve a lista do banco no server.
-    const sapatosCards = await respostaSapato.json();
-    
-    console.log("sapatosCards");
-}
-    carregarsapatos();
-
-    //depois de puxar do servdiro cria os cards:
+    //cria os cards:
     function criarCards(calcados){
-        const card = createElement("div"); //cria uma div 
+        const card = document.createElement("div"); //cria uma div 
         card.className = "card-calcados";
 
     //cards dos sapatos após o cadastro deles, aparecem em buscar:
@@ -30,16 +19,35 @@ async function carregarsapatos(){
         return card;
     }
   //Depois o JavaScript junta tudo, puxa do servidor, cria os cards e coloca na página: 
+  let sapatosCards = [];
     async function carregarCalcados(){
-        const respostaSapato = await fech ("/sapatos");//pede a lista ao servidor, onde devolve a lista do banco no server.
-        const sapatosCards = await respostaSapato.json();
+        const respostaSapato = await fetch ("/sapatos");//pede a lista ao servidor, onde devolve a lista do banco no server.
+        sapatosCards = await respostaSapato.json();
         
         const lista = document.getElementById("lista-sapatos");
 
-        sapatosCards.forEach (sapatosCards =>{
+        sapatosCards.forEach (calcados =>{
             const card= criarCards(calcados);//usa a função criarCards para para montar o card
             lista.appendChild(card); //coloca o card dentro do espaço vazio.
 
         });
     }
         carregarCalcados();
+
+//Parte da barra de pesquisa dos cards;
+const CardsPesquisa = document.querySelector("#lista-sapatos");
+const inputPesquisaCard = document.querySelector(".pesquisa-input");
+const botaoPesquisa= document.querySelector(".pesquisa-button");
+
+
+botaoPesquisa.addEventListener("click", () => {
+   const filtrar = sapatosCards.filter(i =>
+     i.nome.toLocaleLowerCase().includes(inputPesquisaCard.value.toLocaleLowerCase()))
+    console.log(filtrar);
+
+    CardsPesquisa.innerHTML = ""; // vai limpar os card para que no no filtrar apareça só oq foi escrito na lupa
+
+    filtrar.forEach(calcados => {//tras o card pesquisado
+    CardsPesquisa.appendChild(criarCards(calcados));
+});
+});
