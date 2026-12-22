@@ -474,4 +474,54 @@ a{
         max-height: 50vh;
         overflow-y: auto;
     }
+
+}
+.card-calcados{
+    position: relative;
+}
+.btn-favorito{
+    position: absolute;
+    top: 8px;
+    right: 8px;
+    width: 32px;
+    height: 32px;
+    border: none;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.9);
+    color: #bbbbbb;
+    font-size: 18px;
+    cursor: pointer;
+    box-shadow: 0 1px 4px rgba(0, 0, 0, 0.25);
+    transition: 0.2s;
+}
+.btn-favorito.ativo{
+    color: #f5b301;
+}
+.card-foto{
+    cursor: zoom-in;
+}
+.modal-imagem{
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.8);
+    z-index: 100;
+    align-items: center;
+    justify-content: center;
+}
+.modal-imagem.aberto{
+    display: flex;
+}
+.modal-imagem img{
+    max-width: 92%;
+    max-height: 85vh;
+    border-radius: 12px;
+}
+.modal-fechar{
+    position: absolute;
+    top: 16px;
+    right: 24px;
+    color: #ffffff;
+    font-size: 36px;
+    cursor: pointer;
 }

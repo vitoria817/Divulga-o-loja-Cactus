@@ -101,7 +101,7 @@ a {
     box-shadow: 0 0 8px #2F4845;
 }
 
-/* Caixa de avaliação */
+/* Caixa de avaliação (fica no topo) */
 
 .DeixeAvaliacao {
     box-sizing: border-box;
@@ -111,7 +111,7 @@ a {
     min-height: 110px;
     height: auto;
     padding-bottom: 20px;
-    margin: 450px auto 0 auto;
+    margin: 24px auto 0 auto;
     border-radius: 12px;
 }
 
@@ -144,6 +144,8 @@ a {
     height: 30px;
     flex-shrink: 0;
     background-color: hsl(42, 52%, 94%);
+    cursor: pointer;
+    transition: background-color 0.2s;
 
     clip-path: polygon(
         50% 0%,
@@ -157,6 +159,10 @@ a {
         2% 35%,
         39% 35%
     );
+}
+
+.estrela.ativa {
+    background-color: #f5b301;
 }
 
 /* Campo de comentário */
@@ -204,21 +210,63 @@ a {
     transform: scale(1.03);
 }
 
-/* ========== NOTEBOOK ========== */
+/* Comentários públicos (ficam embaixo da caixa verde) */
 
-@media (max-width: 1100px) {
-    .DeixeAvaliacao {
-        margin-top: 300px;
-    }
+#lista-avaliacoes {
+    width: 1000px;
+    max-width: 92%;
+    margin: 24px auto 0 auto;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.card-avaliacao {
+    box-sizing: border-box;
+    background-color: #ffffff;
+    border: 1px solid #e3ded5;
+    border-radius: 12px;
+    padding: 14px 18px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+}
+
+.card-avaliacao-estrelas {
+    margin: 0 0 6px;
+    font-size: 20px;
+    letter-spacing: 2px;
+    color: #f5b301;
+}
+
+.card-avaliacao-comentario {
+    margin: 0;
+    font-size: 14px;
+    line-height: 1.4;
+    color: #444444;
+    word-break: break-word;
+}
+
+.btn-excluir-avaliacao {
+    margin-top: 10px;
+    padding: 6px 16px;
+    background-color: #ffffff;
+    color: #c62828;
+    border: 1px solid #c62828;
+    border-radius: 50px;
+    font-family: 'Montserrat', sans-serif;
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.btn-excluir-avaliacao:hover {
+    background-color: #c62828;
+    color: #ffffff;
 }
 
 /* ========== TABLET ========== */
 
 @media (max-width: 768px) {
-    .DeixeAvaliacao {
-        margin-top: 160px;
-    }
-
     .inputAvalicao {
         flex: 1 1 260px;
         width: auto;
@@ -262,23 +310,6 @@ a {
 
     .nav-link {
         padding: 6px 10px;
-    }
-
-    /* Avaliar fixo no rodapé, acima da barra de navegação */
-    .DeixeAvaliacao {
-        position: fixed;
-        bottom: 52px;
-        left: 0;
-        right: 0;
-        width: 100%;
-        max-width: 100%;
-        margin: 0;
-        padding-bottom: 16px;
-        border-radius: 16px 16px 0 0;
-        box-shadow: 0 -4px 14px rgba(0, 0, 0, 0.15);
-        z-index: 5;
-        max-height: 60vh;
-        overflow-y: auto;
     }
 
     .subtituloEstrela {

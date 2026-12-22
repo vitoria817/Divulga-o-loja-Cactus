@@ -15,9 +15,10 @@ async function publicarSapato(){
      dadosCadastroSapato.append("nome",nome);
      dadosCadastroSapato.append("descricao",descricao);
      dadosCadastroSapato.append("preco",preco);
+
      //dadosCadastroSapato.append("fotos",fotos);  o for ja envia as fotos
 
-    cores.forEach(cor => dadosCadastroSapato.append("cores", cor.value));
+    cores.forEach(cor => dadosCadastroSapato.append("cores", cor.value));//envia a cor
 
     for (const foto of fotos) dadosCadastroSapato.append("imagens", foto)
         

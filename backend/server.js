@@ -28,7 +28,7 @@ app.get('/', (req, res) => {
 
 // Salvar sapato
 app.post('/sapatos', upload.array('imagens', 5), async (req, res) => {
-    const { nome, descricao, preco } = req.body;
+    const { nome, descricao, preco, categoria } = req.body;
     const cores = [].concat(req.body.cores || []); // sempre vira lista
 
     if (!req.files || req.files.length === 0) return res.sendStatus(400);
@@ -36,9 +36,9 @@ app.post('/sapatos', upload.array('imagens', 5), async (req, res) => {
     const imagens = req.files.map(file => 'uploads/' + file.filename);
 
     try {
-                await conexao.query(
-            'INSERT INTO calcados (nome, descricao, preco, imagem_url, cores, imagens) VALUES ($1, $2, $3, $4, $5, $6)',
-            [nome, descricao, preco, imagens[0], cores, imagens]
+        await conexao.query(
+            'INSERT INTO calcados (nome, descricao, preco, imagem_url, cores, imagens, categoria) VALUES ($1, $2, $3, $4, $5, $6, $7)',
+            [nome, descricao, preco, imagens[0], cores, imagens, categoria]
         );
         res.sendStatus(201);
     } catch (erro) {
@@ -47,11 +47,11 @@ app.post('/sapatos', upload.array('imagens', 5), async (req, res) => {
     }
 });
 
-//devolve a lista de sapatos pra editar ou apagar(parte da vendedora gerenciar)
+// Listar sapatos
 app.get('/sapatos', async (req, res) => {
     try {
         const resultado = await conexao.query(
-            'SELECT id, nome, descricao, preco, imagem_url, cores, imagens FROM calcados ORDER BY id DESC'
+            'SELECT id, nome, descricao, preco, imagem_url, cores, imagens, categoria FROM calcados ORDER BY id DESC'
         );
         res.json(resultado.rows);
     } catch (erro) {
@@ -59,6 +59,76 @@ app.get('/sapatos', async (req, res) => {
         res.sendStatus(500);
     }
 });
+
+// Apagar sapato (parte da vendedora gerenciar)
+app.delete('/sapatos/:id', async (req, res) => {
+    const id = req.params.id;
+
+    try {
+        await conexao.query('DELETE FROM calcados WHERE id = $1', [id]);
+        res.sendStatus(200);
+    } catch (erro) {
+        console.log('Erro ao apagar:', erro.message);
+        res.sendStatus(500);
+    }
+});
+
+// Salvar avaliação
+app.post('/avaliacoes', async (req, res) => {
+    const { estrelas, comentario, cliente_token } = req.body;
+
+    // só aceita nota de 1 a 5 e exige o código do navegador
+    if (!estrelas || estrelas < 1 || estrelas > 5) return res.sendStatus(400);
+    if (!cliente_token) return res.sendStatus(400);
+
+    try {
+        await conexao.query(
+            'INSERT INTO avaliacoes (nota, comentario, cliente_token) VALUES ($1, $2, $3)',
+            [estrelas, comentario, cliente_token]
+        );
+        res.sendStatus(201);
+    } catch (erro) {
+        console.log('Erro ao salvar avaliação:', erro.message);
+        res.sendStatus(500);
+    }
+});
+
+// Listar avaliações (público). Nunca devolve o código de ninguém,
+// só avisa com "minha" quais são de quem está pedindo.
+app.get('/avaliacoes', async (req, res) => {
+    const token = req.get('x-cliente-token') || '';
+
+    try {
+        const resultado = await conexao.query(
+            'SELECT id, nota, comentario, COALESCE(cliente_token = $1, false) AS minha FROM avaliacoes ORDER BY id DESC',
+            [token]
+        );
+        res.json(resultado.rows);
+    } catch (erro) {
+        console.log('Erro ao listar avaliações:', erro.message);
+        res.sendStatus(500);
+    }
+});
+
+// Apagar avaliação (só quem escreveu)
+app.delete('/avaliacoes/:id', async (req, res) => {
+    const token = req.get('x-cliente-token') || '';
+    if (!token) return res.sendStatus(403);
+
+    try {
+        const resultado = await conexao.query(
+            'DELETE FROM avaliacoes WHERE id = $1 AND cliente_token = $2',
+            [req.params.id, token]
+        );
+        // rowCount 0 = não achou, ou o código não bate
+        if (resultado.rowCount === 0) return res.sendStatus(403);
+        res.sendStatus(200);
+    } catch (erro) {
+        console.log('Erro ao apagar avaliação:', erro.message);
+        res.sendStatus(500);
+    }
+});
+
 // Testar conexão com o banco
 conexao.connect()
     .then(cliente => {

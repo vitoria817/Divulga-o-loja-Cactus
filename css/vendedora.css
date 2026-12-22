@@ -141,6 +141,20 @@ body {
   font-size: 16px;
 }
 
+.EditarCalcados {
+  display: block;
+  text-decoration: none;
+  color: inherit;
+  outline: none;
+  font-size: 13px;
+}
+
+.editarItens {
+  margin: 0;
+  font-size: 13px;
+  font-weight: normal;
+}
+
 .voltar-link {
   text-decoration: none;
   color: inherit;
