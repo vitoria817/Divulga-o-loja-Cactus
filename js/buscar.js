@@ -64,6 +64,10 @@ const filtroPreco = document.getElementById("filtro-preco");
 const filtroCor = document.getElementById("filtro-cor");
 let categoriaAtiva = "todos"; // guarda qual categoria está selecionada
 
+// tira acento e põe em minúsculo: Tênis vira tenis, pra buscar certo
+function limpar(texto) {
+    return (texto || "").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "");
+}
 function aplicarFiltrosPrecoCor() {
     //lê o que a pessoa escolheu
     const texto = inputPesquisaCard.value.toLowerCase();
@@ -89,8 +93,9 @@ function aplicarFiltrosPrecoCor() {
         const passouCor = coresEscolhidas.length === 0 ||
             (calcados.cores || []).some(cor => coresEscolhidas.includes(cor));
 
-                const passouCategoria = categoriaAtiva === "todos" ||
-            (calcados.categoria || "").toLowerCase() === categoriaAtiva;
+                     const passouCategoria = categoriaAtiva === "todos" ||
+            limpar(calcados.categoria) === limpar(categoriaAtiva) ||
+            limpar(calcados.nome).includes(limpar(categoriaAtiva));
 
         return passouNome && passouPreco && passouCor && passouCategoria;
     });
@@ -141,6 +146,11 @@ document.getElementById("lista-sapatos").addEventListener("click", function (eve
     localStorage.setItem("favoritos", JSON.stringify(favoritos));
     botao.classList.toggle("ativo");
 });
+
+//número da vendedora, que ela vai ser chamada 
+const NUMERO_WHATSAPP = "5541998709345";
+const modalWhatsapp = document.getElementById("modal-whatsapp");
+
 //vai ampliar a iamgem do sapato, para o cliente ver ele mais detalhado
 const modal = document.getElementById("modal-imagem");
 const modalFoto = document.getElementById("modal-foto");
@@ -151,6 +161,12 @@ document.getElementById("lista-sapatos").addEventListener("click", function (eve
 
     modalFoto.src = foto.src;
     modalFoto.alt = foto.alt;
+    const card = foto.closest(".card-calcados");
+    const nome = card.querySelector(".card-nome").textContent;
+    const preco = card.querySelector(".card-preco").textContent;
+
+    const mensagem = `Olá, Pamyla! Tenho interesse neste sapato: ${nome} (${preco}).`;
+    modalWhatsapp.href = `https://wa.me/${NUMERO_WHATSAPP}?text=${encodeURIComponent(mensagem)}`;
     modal.classList.add("aberto");
 });
 
