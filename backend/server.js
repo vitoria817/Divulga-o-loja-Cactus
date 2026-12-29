@@ -3,6 +3,10 @@ const path = require('path');
 const multer = require('multer');
 const conexao = require('./db');
 
+const { createClient } = require('@supabase/supabase-js');
+const supabase = createClient(process.env.SUPABASE_URL, process.env.SUPABASE_KEY);
+const BUCKET = 'sapatos';
+
 const app = express();
 
 app.use(express.json());
@@ -12,11 +16,7 @@ app.use(express.static(path.join(__dirname, '..')));
 
 // Onde e com que nome salvar as imagens
 const upload = multer({
-    storage: multer.diskStorage({
-        destination: path.join(__dirname, '..', 'uploads'),
-        // número aleatório evita que duas fotos fiquem com o mesmo nome
-        filename: (req, file, cb) => cb(null, Date.now() + '-' + Math.round(Math.random() * 1e9) + path.extname(file.originalname))
-    }),
+    storage: multer.memoryStorage(),
     // aceita só imagens
     fileFilter: (req, file, cb) => cb(null, /\.(jpe?g|png|webp)$/i.test(file.originalname))
 });
