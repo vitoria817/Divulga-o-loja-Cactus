@@ -19,7 +19,7 @@ const upload = multer({
     storage: multer.memoryStorage(),
     // aceita só imagens
     fileFilter: (req, file, cb) => cb(null, /\.(jpe?g|png|webp)$/i.test(file.originalname))
-});
+}); 
 
 // Abrir index.html ao acessar localhost:3000
 app.get('/', (req, res) => {
