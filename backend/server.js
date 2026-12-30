@@ -33,7 +33,16 @@ app.post('/sapatos', upload.array('imagens', 5), async (req, res) => {
 
     if (!req.files || req.files.length === 0) return res.sendStatus(400);
 
-    const imagens = req.files.map(file => 'uploads/' + file.filename);
+       const imagens = [];
+    for (const file of req.files) {
+        const nomeArquivo = Date.now() + '-' + Math.round(Math.random() * 1e9) + path.extname(file.originalname);
+        const { error } = await supabase.storage.from(BUCKET).upload(nomeArquivo, file.buffer, { contentType: file.mimetype });
+        if (error) {
+            console.log('Erro ao enviar foto:', error.message);
+            return res.sendStatus(500);
+        }
+        imagens.push(supabase.storage.from(BUCKET).getPublicUrl(nomeArquivo).data.publicUrl);
+    }
 
     try {
         await conexao.query(
